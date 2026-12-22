@@ -25,7 +25,7 @@ fn output(program: &str, args: &[&str]) -> String {
 /// the recorded messages have `$PRAVEL` in its place. Empty when Cargo does not say.
 fn framework() -> String {
     let cargo = std::env::var("CARGO").unwrap_or_else(|_| "cargo".to_owned());
-    let metadata = output(&cargo, &["metadata", "--format-version", "1", "--offline"]);
+    let metadata = output(&cargo, &["metadata", "--format-version", "1", "--locked"]);
     let end = "/crates/core/Cargo.toml\"";
     let before = metadata.split(end).next().unwrap_or_default();
     match before.rsplit_once('"') {
