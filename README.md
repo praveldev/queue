@@ -1,4 +1,4 @@
-![Pravel Queue: background jobs in Redis or in memory](assets/banner.png)
+![Pravel Queue: background jobs in Redis or in memory](https://raw.githubusercontent.com/praveldev/queue/main/assets/banner.png)
 
 # Pravel Queue
 
@@ -6,12 +6,12 @@
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 [![Rust 1.100+](https://img.shields.io/badge/rust-1.100%2B-orange.svg)](Cargo.toml)
 
-> **Status: in development and not ready for production.** `pravel-queue` is an extension of [Pravel](https://github.com/praveldev/pravel), a Rust framework with the structure of NestJS. It is not on crates.io, and its API may change before 1.0.
+> **Status: in development and not ready for production.** `pravel-queue` is an extension of [Pravel](https://github.com/praveldev/pravel), a Rust framework with the structure of NestJS. Its API may change before 1.0.
 
 `pravel-queue` is the counterpart of `@nestjs/bullmq`: jobs that are stored, retried and worked on in the background. Jobs are kept in Redis or in memory. Every Rust block on this page is a doctest. Tested with Redis 8.
 
 ```toml
-pravel-queue = { git = "https://github.com/praveldev/queue" }
+pravel-queue = "0.1.0"
 serde = { version = "1", features = ["derive"] }
 ```
 
