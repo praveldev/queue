@@ -1,0 +1,57 @@
+error[E0593]: closure is expected to take 1 argument, but it takes 0 arguments
+  --> tests/ui/qu_x9_parameters.rs:19:14
+   |
+15 | #[injectable]
+   | ------------- in this attribute macro expansion
+...
+19 |     async fn send() {}
+   |              ^^^^
+   |              |
+   |              expected closure that takes 1 argument
+   |              takes 0 arguments
+   |
+   = note: this error originates in the attribute macro `injectable` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: consider changing the closure to take and ignore the expected argument
+   |
+19 -     async fn send() {}
+19 +     async fn |_|() {}
+   |
+
+error[E0631]: type mismatch in closure arguments
+  --> tests/ui/qu_x9_parameters.rs:26:14
+   |
+22 | #[injectable]
+   | ------------- in this attribute macro expansion
+...
+26 |     async fn send(job: MailJob) {
+   |              ^^^^
+   |              |
+   |              expected due to this
+   |              found signature defined here
+   |
+   = note: expected closure signature `fn(Job<_>) -> _`
+              found closure signature `fn(MailJob) -> _`
+note: required by a bound in `Process::bind`
+  --> src/processor.rs
+   |
+   | impl Process {
+...
+   |     pub fn bind<T, F, Fut>(self, found: &mut Discovered, handler: &'static str, run: F)
+...
+   |         F: Fn(Job<T>) -> Fut + Send + Sync + 'static,
+   |            ^^^^^^^^^^^^^^^^^ required by this bound in `Process::bind`
+   = note: this error originates in the attribute macro `injectable` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0593]: closure is expected to take 1 argument, but it takes 2 arguments
+  --> tests/ui/qu_x9_parameters.rs:35:14
+   |
+31 | #[injectable]
+   | ------------- in this attribute macro expansion
+...
+35 |     async fn send(job: Job<MailJob>, more: u8) {
+   |              ^^^^
+   |              |
+   |              expected closure that takes 1 argument
+   |              takes 2 arguments
+   |
+   = note: this error originates in the attribute macro `injectable` (in Nightly builds, run with -Z macro-backtrace for more info)

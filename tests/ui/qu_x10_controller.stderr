@@ -1,0 +1,13 @@
+error: `#[process]` is not for a class that handles requests. Move the method to an `#[injectable]` class, and list that in `providers`
+  --> tests/ui/qu_x10_controller.rs:18:5
+   |
+18 |     #[process("mail")]
+   |     ^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `process`
+ --> tests/ui/qu_x10_controller.rs:4:34
+  |
+4 | use pravel_queue::{Job, JobData, process};
+  |                                  ^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default

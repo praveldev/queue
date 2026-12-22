@@ -1,0 +1,128 @@
+error[E0277]: `MailJob` is not the payload of a queue
+   --> tests/ui/qu_x8_no_job_data.rs:44:58
+    |
+ 44 | #[module(imports = [QueueModule<AppQueue>], providers = [UsersService, MailProcessor])]
+    |                                                          ^^^^^^^^^^^^ unsatisfied trait bound
+    |
+help: the trait `JobData` is not implemented for `MailJob`
+   --> tests/ui/qu_x8_no_job_data.rs:9:1
+    |
+  9 | pub struct MailJob;
+    | ^^^^^^^^^^^^^^^^^^
+    = note: implement `JobData` for it and name the queue
+    = help: the following other types implement trait `ResolveAll<S, V>`:
+              `()` implements `ResolveAll<S, ()>`
+              `(A,)` implements `ResolveAll<S, (VA,)>`
+              `(A, B)` implements `ResolveAll<S, (VA, VB)>`
+              `(A, B, C)` implements `ResolveAll<S, (VA, VB, VC)>`
+              `(A, B, C, D)` implements `ResolveAll<S, (VA, VB, VC, VD)>`
+              `(A, B, C, D, E)` implements `ResolveAll<S, (VA, VB, VC, VD, VE)>`
+              `(A, B, C, D, E, F)` implements `ResolveAll<S, (VA, VB, VC, VD, VE, VF)>`
+              `(A, B, C, D, E, F, G)` implements `ResolveAll<S, (VA, VB, VC, VD, VE, VF, VG)>`
+            and $N others
+    = note: required for `QueueModule<AppQueue>` to implement `Export<Queue<MailJob>>`
+note: required for `__PravelUsersModuleScope` to implement `Resolve<Queue<MailJob>, Import<0>>`
+   --> tests/ui/qu_x8_no_job_data.rs:44:21
+    |
+ 44 | #[module(imports = [QueueModule<AppQueue>], providers = [UsersService, MailProcessor])]
+    | --------------------^^^^^^^^^^^--------------------------------------------------------
+    | |                   |
+    | |                   unsatisfied trait bound introduced here
+    | in this attribute macro expansion
+ 45 | struct UsersModule;
+    |        ^^^^^^^^^^^
+    = note: required for `Arc<Queue<MailJob>>` to implement `ResolveFrom<__PravelUsersModuleScope, Import<0>>`
+    = note: required for `(Arc<Queue<MailJob>>,)` to implement `ResolveAll<__PravelUsersModuleScope, (Import<0>,)>`
+note: required by a bound in `pravel::inject`
+   --> $PRAVEL/crates/core/src/injector.rs:148:22
+    |
+145 | pub async fn inject<T, S, V>(scope: &S) -> Result<T>
+...
+148 |     T::Dependencies: ResolveAll<S, V>,
+    |                      ^^^^^^^^^^^^^^^^ required by this bound in `inject`
+    = note: this error originates in the attribute macro `module` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0599]: the method `add` exists for reference `&Queue<MailJob>`, but its trait bounds were not satisfied
+  --> tests/ui/qu_x8_no_job_data.rs:26:19
+   |
+ 9 | pub struct MailJob;
+   | ------------------ doesn't satisfy `MailJob: JobData`
+...
+26 |     let _ = queue.add(MailJob).await;
+   |                   ^^^ method cannot be called on `&Queue<MailJob>` due to unsatisfied trait bounds
+   |
+   = note: the following trait bounds were not satisfied:
+           `MailJob: JobData`
+note: the trait `JobData` must be implemented
+  --> src/job.rs
+   |
+   | pub trait JobData: Serialize + DeserializeOwned + Send + 'static {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0277]: `MailJob` is not the payload of a queue
+  --> tests/ui/qu_x8_no_job_data.rs:38:14
+   |
+34 | #[injectable]
+   | ------------- in this attribute macro expansion
+...
+38 |     async fn send(job: Job<MailJob>) {
+   |              ^^^^ unsatisfied trait bound
+   |
+help: the trait `JobData` is not implemented for `MailJob`
+  --> tests/ui/qu_x8_no_job_data.rs:9:1
+   |
+ 9 | pub struct MailJob;
+   | ^^^^^^^^^^^^^^^^^^
+   = note: implement `JobData` for it and name the queue
+note: required by a bound in `Process::bind`
+  --> src/processor.rs
+   |
+   | impl Process {
+...
+   |     pub fn bind<T, F, Fut>(self, found: &mut Discovered, handler: &'static str, run: F)
+   |     where
+   |         T: JobData,
+   |            ^^^^^^^ required by this bound in `Process::bind`
+   = note: this error originates in the attribute macro `injectable` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: `MailJob` is not the payload of a queue
+   --> tests/ui/qu_x8_no_job_data.rs:44:58
+    |
+ 44 | #[module(imports = [QueueModule<AppQueue>], providers = [UsersService, MailProcessor])]
+    |                                                          ^^^^^^^^^^^^ unsatisfied trait bound
+    |
+help: the trait `JobData` is not implemented for `MailJob`
+   --> tests/ui/qu_x8_no_job_data.rs:9:1
+    |
+  9 | pub struct MailJob;
+    | ^^^^^^^^^^^^^^^^^^
+    = note: implement `JobData` for it and name the queue
+    = help: the following other types implement trait `ResolveAll<S, V>`:
+              `()` implements `ResolveAll<S, ()>`
+              `(A,)` implements `ResolveAll<S, (VA,)>`
+              `(A, B)` implements `ResolveAll<S, (VA, VB)>`
+              `(A, B, C)` implements `ResolveAll<S, (VA, VB, VC)>`
+              `(A, B, C, D)` implements `ResolveAll<S, (VA, VB, VC, VD)>`
+              `(A, B, C, D, E)` implements `ResolveAll<S, (VA, VB, VC, VD, VE)>`
+              `(A, B, C, D, E, F)` implements `ResolveAll<S, (VA, VB, VC, VD, VE, VF)>`
+              `(A, B, C, D, E, F, G)` implements `ResolveAll<S, (VA, VB, VC, VD, VE, VF, VG)>`
+            and $N others
+    = note: required for `QueueModule<AppQueue>` to implement `Export<Queue<MailJob>>`
+note: required for `__PravelUsersModuleScope` to implement `Resolve<Queue<MailJob>, Import<0>>`
+   --> tests/ui/qu_x8_no_job_data.rs:44:21
+    |
+ 44 | #[module(imports = [QueueModule<AppQueue>], providers = [UsersService, MailProcessor])]
+    | --------------------^^^^^^^^^^^--------------------------------------------------------
+    | |                   |
+    | |                   unsatisfied trait bound introduced here
+    | in this attribute macro expansion
+ 45 | struct UsersModule;
+    |        ^^^^^^^^^^^
+    = note: required for `Arc<Queue<MailJob>>` to implement `ResolveFrom<__PravelUsersModuleScope, Import<0>>`
+    = note: required for `(Arc<Queue<MailJob>>,)` to implement `ResolveAll<__PravelUsersModuleScope, (Import<0>,)>`
+note: required by a bound in `dependency_depth`
+   --> $PRAVEL/crates/core/src/injector.rs:155:34
+    |
+155 | pub const fn dependency_depth<D: ResolveAll<S, V>, S: Sync, V>() -> usize {
+    |                                  ^^^^^^^^^^^^^^^^ required by this bound in `dependency_depth`
+    = note: this error originates in the attribute macro `module` (in Nightly builds, run with -Z macro-backtrace for more info)
