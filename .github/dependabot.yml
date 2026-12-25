@@ -4,6 +4,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # The crates of the framework come from Git and are updated together with each release.
+    ignore:
+      - dependency-name: "pravel*"
     groups:
       minor:
         update-types: [minor, patch]
