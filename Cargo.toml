@@ -2,15 +2,15 @@
 resolver = "3"
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.100"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/praveldev/queue"
 
 [workspace.dependencies]
-pravel = { git = "https://github.com/praveldev/pravel", version = "=0.1.0" }
-pravel-testing = { git = "https://github.com/praveldev/pravel", version = "=0.1.0" }
+pravel = { git = "https://github.com/praveldev/pravel", version = "=0.2.0" }
+pravel-testing = { git = "https://github.com/praveldev/pravel", version = "=0.2.0" }
 # Runs the Lua scripts of `pravel-queue` in its tests, against a fake Redis.
 mlua = { version = "0.12.3", default-features = false, features = ["lua51", "vendored"] }
 redis = { version = "1.8", default-features = false, features = ["tokio-comp", "connection-manager"] }

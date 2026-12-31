@@ -11,7 +11,7 @@
 `pravel-queue` is the counterpart of `@nestjs/bullmq`: jobs that are stored, retried and worked on in the background. Jobs are kept in Redis or in memory. Every Rust block on this page is a doctest. Tested with Redis 8.
 
 ```toml
-pravel-queue = "0.1.0"
+pravel-queue = "0.2.0"
 serde = { version = "1", features = ["derive"] }
 ```
 

@@ -8,8 +8,8 @@ description: "Background jobs for Pravel (Rust) on Redis or memory, the counterp
 ## Install
 
 ```toml
-pravel = "0.1.0"
-pravel-queue = "0.1.0"
+pravel = "0.2.0"
+pravel-queue = "0.2.0"
 serde = { version = "1", features = ["derive"] }
 ```
 
