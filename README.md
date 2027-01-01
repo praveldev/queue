@@ -11,8 +11,7 @@
 `pravel-queue` is the counterpart of `@nestjs/bullmq`: jobs that are stored, retried and worked on in the background. Jobs are kept in Redis or in memory. Every Rust block on this page is a doctest. Tested with Redis 8.
 
 ```toml
-pravel-queue = "0.2.0"
-serde = { version = "1", features = ["derive"] }
+pravel-queue = "0.3.0"
 ```
 
 **A job can run twice**: when the process dies, or loses Redis, after the work and before the result is stored, the job runs again. **A processor must be safe to repeat.** `job.id()` is the same in every attempt, so use it to do an effect once.
@@ -51,10 +50,9 @@ use std::time::Duration;
 
 use pravel::prelude::*;
 use pravel_queue::{Backoff, Job, JobData, JobOptions, Queue, QueueModule, QueueOptions, process};
-use serde::{Deserialize, Serialize};
 
 /// The jobs of the queue `mail`.
-#[derive(Serialize, Deserialize)]
+#[interface]
 pub struct Welcome {
     /// Who to write to.
     pub user_id: i64,
@@ -125,12 +123,11 @@ Without macros, the class offers its processor itself:
 ```rust
 use std::sync::Arc;
 
-use pravel::{Discoverable, Discovered, Result};
+use pravel::{Discoverable, Discovered, Result, interface};
 use pravel_queue::{Job, JobData, process};
-use serde::{Deserialize, Serialize};
 
 /// The jobs of the queue `mail`.
-#[derive(Serialize, Deserialize)]
+#[interface]
 struct Welcome {
     user_id: i64,
 }

@@ -8,9 +8,8 @@ description: "Background jobs for Pravel (Rust) on Redis or memory, the counterp
 ## Install
 
 ```toml
-pravel = "0.2.0"
-pravel-queue = "0.2.0"
-serde = { version = "1", features = ["derive"] }
+pravel = "0.3.0"
+pravel-queue = "0.3.0"
 ```
 
 Or `pravel add pravel-queue`.
@@ -26,10 +25,9 @@ use std::time::Duration;
 
 use pravel::prelude::*;
 use pravel_queue::{Backoff, Job, JobData, JobOptions, Queue, QueueModule, QueueOptions, process};
-use serde::{Deserialize, Serialize};
 
 /// The jobs of the queue `mail`.
-#[derive(Serialize, Deserialize)]
+#[interface]
 pub struct Welcome {
     /// Who to write to.
     pub user_id: i64,
